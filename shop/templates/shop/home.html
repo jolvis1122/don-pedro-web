@@ -1,0 +1,324 @@
+{% extends "shop/base.html" %}
+{% load static %}
+
+{% block title %}Don Pedro Distribution LLC - Handmade Empanadas in Philadelphia{% endblock %}
+{% block meta_description %}Don Pedro Distribution LLC - Wholesale handmade empanadas in Philadelphia. 10 authentic flavors, $50 per box of 40. Order now!{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section position-relative overflow-hidden">
+    <div class="hero-overlay"></div>
+    <div class="container position-relative py-5">
+        <div class="row align-items-center min-vh-50 py-5">
+            <div class="col-lg-7">
+                <span class="badge bg-primary bg-opacity-75 mb-3 px-3 py-2 fs-6 fade-in-up">
+                    <i class="bi bi-star-fill me-1"></i> Philadelphia's Trusted Empanada Distributor
+                </span>
+                <h1 class="display-3 fw-bold text-white mb-4 word-animate">
+                    Handmade<br>
+                    <span class="text-warning">Empanadas</span>
+                </h1>
+                <p class="lead text-white-50 mb-4 fs-5 fade-in-up delay-200">
+                    Authentic flavors, fresh ingredients, delivered straight to your business.
+                    10 delicious flavors — $50 per box of 40 empanadas.
+                </p>
+                <div class="d-flex gap-3 flex-wrap fade-in-up delay-400">
+                    <a href="{% url 'shop:product_list' %}" class="btn btn-primary btn-lg px-4 btn-shimmer">
+                        <i class="bi bi-box-seam me-2"></i>See Our Flavors
+                    </a>
+                    <a href="{% url 'shop:contact' %}" class="btn btn-outline-light btn-lg px-4 rotate-hover">
+                        <i class="bi bi-chat-dots me-2"></i>Contact Us
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-5 d-none d-lg-block text-center">
+                <div class="hero-icon-container bounce-in">
+                    <i class="bi bi-truck display-1 text-warning"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="py-4 bg-primary">
+    <div class="container">
+        <div class="row text-center text-white g-4">
+            <div class="col-6 col-md-3">
+                <div class="stat-item delay-100">
+                    <i class="bi bi-box-seam fs-2 mb-2 d-block"></i>
+                    <h3 class="fw-bold mb-0">10</h3>
+                    <small class="text-white-50">Flavors</small>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-item delay-200">
+                    <i class="bi bi-people fs-2 mb-2 d-block"></i>
+                    <h3 class="fw-bold mb-0">200+</h3>
+                    <small class="text-white-50">Happy Clients</small>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-item delay-300">
+                    <i class="bi bi-cash-coin fs-2 mb-2 d-block"></i>
+                    <h3 class="fw-bold mb-0">$50</h3>
+                    <small class="text-white-50">Per Box of 40</small>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-item delay-400">
+                    <i class="bi bi-truck fs-2 mb-2 d-block"></i>
+                    <h3 class="fw-bold mb-0">FREE</h3>
+                    <small class="text-white-50">Delivery in Philly</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Products -->
+{% if featured_products %}
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold fade-in-up">Our Flavors</h2>
+            <p class="text-muted fade-in-up delay-200">Handmade empanadas with authentic recipes — pick your favorites!</p>
+        </div>
+        <div class="row g-4">
+            {% for product in featured_products %}
+            <div class="col-6 col-md-4 col-lg-3">
+                <div class="card product-card h-100 border-0 shadow-sm fade-in-up">
+                    <div class="card-img-top-placeholder bg-light d-flex align-items-center justify-content-center" style="height: 200px;">
+                        {% if product.image %}
+                        <img src="{{ product.image.url }}" class="img-fluid" alt="{{ product.name }}" style="max-height: 180px; object-fit: contain;">
+                        {% else %}
+                        <i class="bi bi-box-seam text-muted" style="font-size: 4rem;"></i>
+                        {% endif %}
+                    </div>
+                    <div class="card-body text-center">
+                        <h6 class="card-title fw-bold">{{ product.name }}</h6>
+                        <div class="mt-2">
+                            <span class="fs-5 fw-bold text-primary">${{ product.price }}</span>
+                            <small class="text-muted d-block">box of 40</small>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-white border-0 pb-3">
+                        <div class="d-flex gap-2">
+                            <a href="{{ product.get_absolute_url }}" class="btn btn-outline-primary btn-sm flex-grow-1">
+                                <i class="bi bi-eye me-1"></i> Details
+                            </a>
+                            <form method="post" action="{% url 'shop:cart_add' product.id %}">
+                                {% csrf_token %}
+                                <input type="hidden" name="quantity" value="1">
+                                <input type="hidden" name="override" value="">
+                                <button type="submit" class="btn btn-primary btn-sm" title="Add 1 box to cart">
+                                    <i class="bi bi-cart-plus"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% if featured_products|length >= 8 %}
+        <div class="text-center mt-4">
+            <a href="{% url 'shop:product_list' %}" class="btn btn-primary btn-lg">
+                See All Flavors <i class="bi bi-arrow-right ms-2"></i>
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endif %}
+
+<!-- Why Choose Us -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold fade-in-up">Why Choose Don Pedro?</h2>
+            <p class="text-muted fade-in-up delay-200">What makes our empanadas the best in Philadelphia</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm h-100 text-center p-4 card-hover-lift fade-in-left">
+                    <div class="card-body">
+                        <div class="feature-icon bg-primary bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                            <i class="bi bi-hand-thumbs-up fs-2 text-primary"></i>
+                        </div>
+                        <h5 class="fw-bold">Handmade Fresh</h5>
+                        <p class="text-muted">Every empanada is handmade with fresh ingredients and authentic recipes passed down through generations.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm h-100 text-center p-4 card-hover-lift fade-in-up">
+                    <div class="card-body">
+                        <div class="feature-icon bg-success bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                            <i class="bi bi-truck fs-2 text-success"></i>
+                        </div>
+                        <h5 class="fw-bold">Free Delivery</h5>
+                        <p class="text-muted">Free delivery across the Philadelphia area. Fresh empanadas delivered right to your door or business.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm h-100 text-center p-4 card-hover-lift fade-in-right">
+                    <div class="card-body">
+                        <div class="feature-icon bg-warning bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                            <i class="bi bi-cash-coin fs-2 text-warning"></i>
+                        </div>
+                        <h5 class="fw-bold">Best Wholesale Price</h5>
+                        <p class="text-muted">Only $50 per box of 40 empanadas. That's just $1.25 each! Perfect for restaurants, stores, and events.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold fade-in-up">What Our Customers Say</h2>
+            <p class="text-muted fade-in-up delay-200">Don't just take our word for it — hear from our happy clients</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card testimonial-card border-0 shadow-sm h-100 fade-in-left">
+                    <div class="card-body p-4">
+                        <div class="testimonial-stars mb-3">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                        </div>
+                        <p class="text-muted mb-4">
+                            "Best empanadas in Philly! We order 10 boxes every week for our restaurant.
+                            The cheesesteak empanada is our customers' favorite. Don Pedro never disappoints!"
+                        </p>
+                        <div class="d-flex align-items-center">
+                            <div class="bg-primary bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 45px; height: 45px;">
+                                <i class="bi bi-person-fill text-primary"></i>
+                            </div>
+                            <div>
+                                <h6 class="fw-bold mb-0">Maria G.</h6>
+                                <small class="text-muted">Restaurant Owner, North Philly</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card testimonial-card border-0 shadow-sm h-100 fade-in-up">
+                    <div class="card-body p-4">
+                        <div class="testimonial-stars mb-3">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                        </div>
+                        <p class="text-muted mb-4">
+                            "We use Don Pedro empanadas for all our catering events. The variety of flavors
+                            is amazing and the price can't be beat. $50 for 40 empanadas is a steal!"
+                        </p>
+                        <div class="d-flex align-items-center">
+                            <div class="bg-success bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 45px; height: 45px;">
+                                <i class="bi bi-person-fill text-success"></i>
+                            </div>
+                            <div>
+                                <h6 class="fw-bold mb-0">Carlos R.</h6>
+                                <small class="text-muted">Catering Business, Kensington</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card testimonial-card border-0 shadow-sm h-100 fade-in-right">
+                    <div class="card-body p-4">
+                        <div class="testimonial-stars mb-3">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                        </div>
+                        <p class="text-muted mb-4">
+                            "I ordered for my daughter's birthday party and everyone loved them!
+                            The buffalo chicken and pizza empanadas were gone in minutes. Will definitely order again!"
+                        </p>
+                        <div class="d-flex align-items-center">
+                            <div class="bg-warning bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 45px; height: 45px;">
+                                <i class="bi bi-person-fill text-warning"></i>
+                            </div>
+                            <div>
+                                <h6 class="fw-bold mb-0">Jennifer T.</h6>
+                                <small class="text-muted">Happy Customer, South Philly</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold fade-in-up">How to Order</h2>
+            <p class="text-muted fade-in-up delay-200">Getting your empanadas is easy — just 3 simple steps</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4 text-center">
+                <div class="zoom-in delay-100">
+                    <div class="bg-primary bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                        <span class="fs-2 fw-bold text-primary">1</span>
+                    </div>
+                </div>
+                <h5 class="fw-bold">Choose Your Flavors</h5>
+                <p class="text-muted">Browse our 10 delicious flavors and add boxes to your cart.</p>
+            </div>
+            <div class="col-md-4 text-center">
+                <div class="zoom-in delay-200">
+                    <div class="bg-primary bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                        <span class="fs-2 fw-bold text-primary">2</span>
+                    </div>
+                </div>
+                <h5 class="fw-bold">Place Your Order</h5>
+                <p class="text-muted">Checkout with your info and choose payment: Zelle, card, or cash.</p>
+            </div>
+            <div class="col-md-4 text-center">
+                <div class="zoom-in delay-300">
+                    <div class="bg-primary bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                        <span class="fs-2 fw-bold text-primary">3</span>
+                    </div>
+                </div>
+                <h5 class="fw-bold">We Deliver Fresh</h5>
+                <p class="text-muted">We deliver your empanadas fresh to your door. Free in Philadelphia!</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-5 bg-primary text-white">
+    <div class="container text-center">
+        <h2 class="fw-bold mb-3 fade-in-up">Ready to Order Your Empanadas?</h2>
+        <p class="lead mb-4 text-white-50 fade-in-up delay-200">10 flavors, $50/box of 40, free delivery in Philadelphia</p>
+        <div class="d-flex gap-3 justify-content-center flex-wrap fade-in-up delay-400">
+            <a href="{% url 'shop:product_list' %}" class="btn btn-warning btn-lg px-4 btn-shimmer">
+                <i class="bi bi-cart-plus me-2"></i>Order Now
+            </a>
+            <a href="tel:2675288356" class="btn btn-outline-light btn-lg px-4 rotate-hover">
+                <i class="bi bi-telephone me-2"></i>Call (267) 528-8356
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

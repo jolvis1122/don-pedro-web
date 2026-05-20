@@ -1,0 +1,154 @@
+{% extends "shop/base.html" %}
+
+{% block title %}Order Placed - Don Pedro Distribution{% endblock %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-7">
+                <!-- Success Message -->
+                <div class="card border-0 shadow-sm p-4 p-md-5 text-center mb-4">
+                    <div class="card-body">
+                        <div class="bg-success bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-4" style="width: 120px; height: 120px;">
+                            <i class="bi bi-check-circle display-3 text-success"></i>
+                        </div>
+                        <h2 class="fw-bold mb-3">Order Placed Successfully!</h2>
+                        <p class="text-muted fs-5 mb-2">
+                            Thank you, <strong>{{ customer_name }}</strong>!
+                        </p>
+                        <p class="text-muted mb-4">
+                            Your order for <strong>{{ total_boxes }} box{{ total_boxes|pluralize:"es" }}</strong>
+                            totaling <strong class="text-primary">${{ total_price }}</strong> has been prepared.
+                        </p>
+
+                        <!-- Send via WhatsApp -->
+                        <a href="{{ whatsapp_url }}" target="_blank" class="btn btn-success btn-lg w-100 mb-3 py-3">
+                            <i class="bi bi-whatsapp me-2 fs-4"></i>Send Order via WhatsApp
+                        </a>
+                        <small class="text-muted d-block mb-4">
+                            <i class="bi bi-arrow-up me-1"></i>
+                            Click above to send your order details. A WhatsApp window will open with everything pre-filled.
+                        </small>
+                    </div>
+                </div>
+
+                <!-- Payment Instructions -->
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-header bg-white py-3">
+                        <h5 class="fw-bold mb-0">
+                            <i class="bi bi-credit-card me-2"></i>Payment: {{ payment_label }}
+                        </h5>
+                    </div>
+                    <div class="card-body p-4">
+                        {% if payment_method == 'zelle' %}
+                        <!-- Zelle Instructions -->
+                        <div class="text-center mb-4">
+                            <div class="bg-primary bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                                <i class="bi bi-bank fs-2 text-primary"></i>
+                            </div>
+                        </div>
+                        <div class="alert alert-primary border-0">
+                            <h6 class="fw-bold mb-2"><i class="bi bi-send me-2"></i>Send your Zelle payment to:</h6>
+                            <div class="bg-white rounded p-3 text-center mb-3">
+                                <code class="fs-5 text-primary">donpedrodistributionllc@gmail.com</code>
+                            </div>
+                            <p class="mb-0 small">
+                                <strong>Amount:</strong> ${{ total_price }}
+                            </p>
+                        </div>
+                        <div class="bg-light rounded p-3">
+                            <h6 class="fw-bold mb-2"><i class="bi bi-list-check me-2"></i>Steps:</h6>
+                            <ol class="mb-0 text-muted">
+                                <li class="mb-2">Open your banking app</li>
+                                <li class="mb-2">Go to <strong>Send Money with Zelle</strong></li>
+                                <li class="mb-2">Enter: <strong>donpedrodistributionllc@gmail.com</strong></li>
+                                <li class="mb-2">Amount: <strong>${{ total_price }}</strong></li>
+                                <li class="mb-2">In the memo, write your <strong>name</strong></li>
+                                <li>Hit <strong>Send</strong> — We'll confirm your order once received!</li>
+                            </ol>
+                        </div>
+
+                        {% elif payment_method == 'card' %}
+                        <!-- Card Instructions -->
+                        <div class="text-center mb-4">
+                            <div class="bg-success bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                                <i class="bi bi-credit-card-2-front fs-2 text-success"></i>
+                            </div>
+                        </div>
+                        <div class="alert alert-success border-0">
+                            <h6 class="fw-bold mb-2"><i class="bi bi-telephone me-2"></i>We'll call you to process payment</h6>
+                            <p class="mb-0">
+                                Our team will contact you shortly at the phone number you provided
+                                to securely process your credit/debit card payment of <strong>${{ total_price }}</strong>.
+                            </p>
+                        </div>
+                        <div class="bg-light rounded p-3">
+                            <h6 class="fw-bold mb-2"><i class="bi bi-shield-check me-2"></i>What to expect:</h6>
+                            <ul class="mb-0 text-muted">
+                                <li class="mb-2">We'll call you within <strong>30 minutes</strong> during business hours</li>
+                                <li class="mb-2">We accept <strong>Visa, Mastercard, and American Express</strong></li>
+                                <li class="mb-2">Payment is processed securely over the phone</li>
+                                <li>Your order ships once payment is confirmed</li>
+                            </ul>
+                        </div>
+
+                        {% elif payment_method == 'cash' %}
+                        <!-- Cash Instructions -->
+                        <div class="text-center mb-4">
+                            <div class="bg-warning bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                                <i class="bi bi-cash-stack fs-2 text-warning"></i>
+                            </div>
+                        </div>
+                        <div class="alert alert-warning border-0">
+                            <h6 class="fw-bold mb-2"><i class="bi bi-truck me-2"></i>Pay when your order arrives</h6>
+                            <p class="mb-0">
+                                Have <strong>${{ total_price }}</strong> in cash ready when our driver delivers your empanadas.
+                            </p>
+                        </div>
+                        <div class="bg-light rounded p-3">
+                            <h6 class="fw-bold mb-2"><i class="bi bi-info-circle me-2"></i>Delivery details:</h6>
+                            <ul class="mb-0 text-muted">
+                                <li class="mb-2">Please have the <strong>exact amount</strong> ready</li>
+                                <li class="mb-2">Our driver will provide a <strong>receipt</strong></li>
+                                <li class="mb-2">We'll call you <strong>before delivery</strong> to confirm</li>
+                                <li>Delivery is <strong>free</strong> in the Philadelphia area</li>
+                            </ul>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Contact & Navigation -->
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <div class="row g-3 text-center">
+                            <div class="col-12">
+                                <p class="text-muted mb-3">
+                                    <i class="bi bi-question-circle me-1"></i>
+                                    Questions about your order? Contact us:
+                                </p>
+                            </div>
+                            <div class="col-sm-4">
+                                <a href="tel:2675288356" class="btn btn-outline-primary w-100">
+                                    <i class="bi bi-telephone me-2"></i>Call Us
+                                </a>
+                            </div>
+                            <div class="col-sm-4">
+                                <a href="{% url 'shop:home' %}" class="btn btn-outline-secondary w-100">
+                                    <i class="bi bi-house-door me-2"></i>Home
+                                </a>
+                            </div>
+                            <div class="col-sm-4">
+                                <a href="{% url 'shop:product_list' %}" class="btn btn-outline-secondary w-100">
+                                    <i class="bi bi-box-seam me-2"></i>Order More
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

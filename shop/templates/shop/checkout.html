@@ -1,0 +1,297 @@
+{% extends "shop/base.html" %}
+
+{% block title %}Checkout - Don Pedro Distribution{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="bg-primary text-white py-4">
+    <div class="container">
+        <h1 class="fw-bold mb-1">
+            <i class="bi bi-bag-check me-2"></i>Checkout
+        </h1>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a href="{% url 'shop:home' %}" class="text-white-50">Home</a></li>
+                <li class="breadcrumb-item"><a href="{% url 'shop:cart_detail' %}" class="text-white-50">Cart</a></li>
+                <li class="breadcrumb-item active text-white">Checkout</li>
+            </ol>
+        </nav>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row g-4">
+            <!-- Customer Info & Payment Form -->
+            <div class="col-lg-7">
+                <form method="post" id="checkout-form">
+                    {% csrf_token %}
+
+                    <!-- Customer Information -->
+                    <div class="card border-0 shadow-sm mb-4">
+                        <div class="card-header bg-white py-3">
+                            <h5 class="fw-bold mb-0">
+                                <i class="bi bi-person me-2"></i>1. Your Information
+                            </h5>
+                        </div>
+                        <div class="card-body p-4">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="name" class="form-label fw-bold">Full Name *</label>
+                                    <input type="text" class="form-control form-control-lg" id="name" name="name" required placeholder="Your name">
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="phone" class="form-label fw-bold">Phone *</label>
+                                    <input type="tel" class="form-control form-control-lg" id="phone" name="phone" required placeholder="(267) 000-0000">
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="email" class="form-label fw-bold">Email</label>
+                                    <input type="email" class="form-control form-control-lg" id="email" name="email" placeholder="your@email.com">
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="company" class="form-label fw-bold">Business Name</label>
+                                    <input type="text" class="form-control form-control-lg" id="company" name="company" placeholder="Your business">
+                                </div>
+                                <div class="col-12">
+                                    <label for="address" class="form-label fw-bold">Delivery Address *</label>
+                                    <input type="text" class="form-control form-control-lg" id="address" name="address" required placeholder="Street address, city, state, zip">
+                                </div>
+                                <div class="col-12">
+                                    <label for="notes" class="form-label fw-bold">Order Notes</label>
+                                    <textarea class="form-control" id="notes" name="notes" rows="2" placeholder="Any special instructions..."></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Payment Method -->
+                    <div class="card border-0 shadow-sm mb-4">
+                        <div class="card-header bg-white py-3">
+                            <h5 class="fw-bold mb-0">
+                                <i class="bi bi-credit-card me-2"></i>2. Payment Method
+                            </h5>
+                        </div>
+                        <div class="card-body p-4">
+                            <div class="row g-3">
+                                <!-- Zelle -->
+                                <div class="col-12">
+                                    <div class="form-check payment-option p-3 border rounded-3" id="payment-zelle-wrapper">
+                                        <input class="form-check-input" type="radio" name="payment_method" id="payment-zelle" value="zelle">
+                                        <label class="form-check-label w-100 d-flex align-items-center" for="payment-zelle">
+                                            <div class="payment-icon bg-primary bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px; min-width: 50px;">
+                                                <i class="bi bi-bank fs-4 text-primary"></i>
+                                            </div>
+                                            <div class="flex-grow-1">
+                                                <h6 class="fw-bold mb-0">Zelle</h6>
+                                                <small class="text-muted">Send payment directly from your bank</small>
+                                            </div>
+                                            <span class="badge bg-primary bg-opacity-10 text-primary">Instant</span>
+                                        </label>
+                                    </div>
+                                    <!-- Zelle Instructions (hidden by default) -->
+                                    <div class="zelle-info mt-2 p-3 bg-light rounded-3 d-none" id="zelle-details">
+                                        <div class="d-flex align-items-start">
+                                            <i class="bi bi-info-circle text-primary me-2 mt-1"></i>
+                                            <div>
+                                                <p class="mb-1 fw-bold">Send Zelle payment to:</p>
+                                                <p class="mb-1">
+                                                    <i class="bi bi-envelope me-1"></i>
+                                                    <code class="fs-6">donpedrodistributionllc@gmail.com</code>
+                                                </p>
+                                                <p class="text-muted small mb-0">
+                                                    <i class="bi bi-exclamation-triangle me-1"></i>
+                                                    Please include your name and order number in the Zelle memo.
+                                                    Your order will be confirmed once payment is received.
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Credit/Debit Card -->
+                                <div class="col-12">
+                                    <div class="form-check payment-option p-3 border rounded-3" id="payment-card-wrapper">
+                                        <input class="form-check-input" type="radio" name="payment_method" id="payment-card" value="card">
+                                        <label class="form-check-label w-100 d-flex align-items-center" for="payment-card">
+                                            <div class="payment-icon bg-success bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px; min-width: 50px;">
+                                                <i class="bi bi-credit-card-2-front fs-4 text-success"></i>
+                                            </div>
+                                            <div class="flex-grow-1">
+                                                <h6 class="fw-bold mb-0">Credit / Debit Card</h6>
+                                                <small class="text-muted">Visa, Mastercard, Amex</small>
+                                            </div>
+                                            <div class="d-flex gap-1">
+                                                <i class="bi bi-credit-card-2-front text-primary fs-5"></i>
+                                                <i class="bi bi-credit-card text-danger fs-5"></i>
+                                            </div>
+                                        </label>
+                                    </div>
+                                    <!-- Card Info (hidden by default) -->
+                                    <div class="card-info mt-2 p-3 bg-light rounded-3 d-none" id="card-details">
+                                        <div class="d-flex align-items-start">
+                                            <i class="bi bi-info-circle text-success me-2 mt-1"></i>
+                                            <div>
+                                                <p class="mb-1 fw-bold">Card payment details:</p>
+                                                <p class="text-muted small mb-0">
+                                                    After placing your order, we will contact you to securely process
+                                                    your card payment over the phone. Your card information is never
+                                                    stored on our website.
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Cash on Delivery -->
+                                <div class="col-12">
+                                    <div class="form-check payment-option p-3 border rounded-3" id="payment-cash-wrapper">
+                                        <input class="form-check-input" type="radio" name="payment_method" id="payment-cash" value="cash" checked>
+                                        <label class="form-check-label w-100 d-flex align-items-center" for="payment-cash">
+                                            <div class="payment-icon bg-warning bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px; min-width: 50px;">
+                                                <i class="bi bi-cash-stack fs-4 text-warning"></i>
+                                            </div>
+                                            <div class="flex-grow-1">
+                                                <h6 class="fw-bold mb-0">Cash on Delivery</h6>
+                                                <small class="text-muted">Pay when you receive your order</small>
+                                            </div>
+                                            <span class="badge bg-warning bg-opacity-10 text-warning">Popular</span>
+                                        </label>
+                                    </div>
+                                    <!-- Cash Info (hidden by default) -->
+                                    <div class="cash-info mt-2 p-3 bg-light rounded-3 d-none" id="cash-details">
+                                        <div class="d-flex align-items-start">
+                                            <i class="bi bi-info-circle text-warning me-2 mt-1"></i>
+                                            <div>
+                                                <p class="text-muted small mb-0">
+                                                    Pay with cash when your empanadas are delivered.
+                                                    Please have the exact amount ready. Our driver will
+                                                    provide a receipt upon delivery.
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Place Order Button -->
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body p-4">
+                            <button type="submit" class="btn btn-primary btn-lg w-100 py-3">
+                                <i class="bi bi-check-circle me-2"></i>Place Order — ${{ cart.get_total_price }}
+                            </button>
+                            <small class="text-muted d-block text-center mt-2">
+                                <i class="bi bi-shield-check me-1"></i>
+                                Your order will be sent via WhatsApp for confirmation
+                            </small>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Order Summary -->
+            <div class="col-lg-5">
+                <div class="card border-0 shadow-sm sticky-top" style="top: 100px;">
+                    <div class="card-header bg-white py-3">
+                        <h5 class="fw-bold mb-0">
+                            <i class="bi bi-receipt me-2"></i>Order Summary
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        {% for item in cart %}
+                        <div class="d-flex justify-content-between align-items-center mb-3 pb-3 {% if not forloop.last %}border-bottom{% endif %}">
+                            <div class="d-flex align-items-center">
+                                <div class="bg-light rounded d-flex align-items-center justify-content-center me-3" style="width: 45px; height: 45px; min-width: 45px;">
+                                    <i class="bi bi-box-seam text-muted"></i>
+                                </div>
+                                <div>
+                                    <h6 class="fw-bold mb-0 small">{{ item.product.name }}</h6>
+                                    <small class="text-muted">{{ item.quantity }} box{{ item.quantity|pluralize:"es" }} &times; ${{ item.price }}</small>
+                                </div>
+                            </div>
+                            <span class="fw-bold">${{ item.total_price }}</span>
+                        </div>
+                        {% endfor %}
+                        <hr>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted">Total Boxes:</span>
+                            <span class="fw-bold">{{ cart.get_total_boxes }}</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted">Total Empanadas:</span>
+                            <span class="fw-bold">{% widthratio cart.get_total_boxes 1 40 %}</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted">Delivery:</span>
+                            <span class="fw-bold text-success">Free</span>
+                        </div>
+                        <hr>
+                        <div class="d-flex justify-content-between">
+                            <span class="fs-4 fw-bold">Total:</span>
+                            <span class="fs-4 fw-bold text-primary">${{ cart.get_total_price }}</span>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-light text-center py-3">
+                        <small class="text-muted">
+                            <i class="bi bi-lock me-1"></i>Secure checkout
+                            <span class="mx-2">|</span>
+                            <i class="bi bi-truck me-1"></i>Free delivery
+                        </small>
+                    </div>
+                </div>
+
+                <a href="{% url 'shop:cart_detail' %}" class="btn btn-outline-secondary w-100 mt-3">
+                    <i class="bi bi-arrow-left me-2"></i>Back to Cart
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Payment method selection - show/hide details and highlight
+    const paymentRadios = document.querySelectorAll('input[name="payment_method"]');
+    const zelleDetails = document.getElementById('zelle-details');
+    const cardDetails = document.getElementById('card-details');
+    const cashDetails = document.getElementById('cash-details');
+    const wrappers = {
+        'zelle': document.getElementById('payment-zelle-wrapper'),
+        'card': document.getElementById('payment-card-wrapper'),
+        'cash': document.getElementById('payment-cash-wrapper'),
+    };
+
+    function updatePaymentUI() {
+        // Hide all details
+        zelleDetails.classList.add('d-none');
+        cardDetails.classList.add('d-none');
+        cashDetails.classList.add('d-none');
+
+        // Remove highlight from all
+        Object.values(wrappers).forEach(w => {
+            w.classList.remove('border-primary', 'border-2', 'bg-primary', 'bg-opacity-10');
+        });
+
+        // Show selected details and highlight
+        paymentRadios.forEach(radio => {
+            if (radio.checked) {
+                const wrapper = wrappers[radio.value];
+                wrapper.classList.add('border-primary', 'border-2');
+
+                if (radio.value === 'zelle') zelleDetails.classList.remove('d-none');
+                if (radio.value === 'card') cardDetails.classList.remove('d-none');
+                if (radio.value === 'cash') cashDetails.classList.remove('d-none');
+            }
+        });
+    }
+
+    paymentRadios.forEach(radio => {
+        radio.addEventListener('change', updatePaymentUI);
+    });
+
+    // Initialize on page load
+    updatePaymentUI();
+</script>
+{% endblock %}
